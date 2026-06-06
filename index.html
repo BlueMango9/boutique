@@ -9,12 +9,13 @@
   <meta property="og:description" content="Discover timeless Indian elegance. Premium sarees, bridal lehengas, sherwanis and designer wear crafted by master artisans.">
   <meta property="og:type" content="website">
   <title>Raaha Boutique — Premium Designer Fashion</title>
-
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <!-- Preconnect for fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/home.css">
@@ -44,12 +45,61 @@
   <div id="footer-wrap"></div>
 
   <!-- JS — order matters -->
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/components.js"></script>
   <script src="js/pages.js"></script>
   <script src="js/pages2.js"></script>
   <script src="js/pages3.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Floating Chatbot -->
+  <div id="chatbot-container" style="position:fixed; bottom:2rem; right:2rem; z-index:9999; display:flex; flex-direction:column; align-items:flex-end;">
+    <!-- Chat Window -->
+    <div id="chatbot-window" style="display:none; width:320px; background:var(--white); border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.15); border:1px solid var(--ivory-dark); overflow:hidden; margin-bottom:1rem; font-family:var(--sans);">
+      <div style="background:var(--charcoal); color:var(--white); padding:1rem; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span style="font-size:1.5rem">✨</span>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem">Raaha Assistant</div>
+            <div style="font-size:0.75rem; color:var(--gold-light)">Online</div>
+          </div>
+        </div>
+        <button onclick="document.getElementById('chatbot-window').style.display='none'" style="color:var(--white); font-size:1.2rem;">✕</button>
+      </div>
+      <div id="chat-messages" style="height:280px; padding:1rem; overflow-y:auto; background:#f9f9f9; display:flex; flex-direction:column; gap:0.75rem;">
+        <div style="background:var(--white); padding:0.75rem; border-radius:8px; border:1px solid var(--ivory-dark); font-size:0.85rem; align-self:flex-start; max-width:85%;">
+          Hello! How can we assist you today? Please choose a topic below.
+        </div>
+      </div>
+      <div style="padding:1rem; border-top:1px solid var(--ivory-dark); display:flex; flex-wrap:wrap; gap:0.5rem; background:var(--white);">
+        <button onclick="sendPresetChat('Custom Fittings')" style="font-size:0.75rem; padding:0.5rem 0.75rem; border:1px solid var(--charcoal); border-radius:20px; background:var(--white); color:var(--charcoal); cursor:pointer;">Custom Fittings</button>
+        <button onclick="sendPresetChat('Shipping Time')" style="font-size:0.75rem; padding:0.5rem 0.75rem; border:1px solid var(--charcoal); border-radius:20px; background:var(--white); color:var(--charcoal); cursor:pointer;">Shipping Time</button>
+        <button onclick="sendPresetChat('Return Policy')" style="font-size:0.75rem; padding:0.5rem 0.75rem; border:1px solid var(--charcoal); border-radius:20px; background:var(--white); color:var(--charcoal); cursor:pointer;">Return Policy</button>
+      </div>
+    </div>
+    <!-- Floating Button -->
+    <button onclick="const w=document.getElementById('chatbot-window'); w.style.display=w.style.display==='none'?'block':'none';" style="width:60px; height:60px; border-radius:50%; background:var(--gold); color:var(--white); font-size:1.8rem; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(218,165,32,0.4); cursor:pointer; transition:transform 0.2s;">
+      💬
+    </button>
+  </div>
+
+  <script>
+    function sendPresetChat(msg) {
+      const msgs = document.getElementById('chat-messages');
+      msgs.innerHTML += `<div style="background:var(--gold-light); color:var(--charcoal); padding:0.75rem; border-radius:8px; font-size:0.85rem; align-self:flex-end; max-width:85%;">${msg}</div>`;
+      setTimeout(() => {
+        let reply = '';
+        if(msg === 'Custom Fittings') reply = 'We offer tailor-made fittings for all bridal wear and sherwanis! Please use the WhatsApp button on the product page to schedule a virtual or in-store fitting.';
+        else if(msg === 'Shipping Time') reply = 'Ready-to-wear items ship within 3-5 business days. Custom and bridal pieces may take 4-6 weeks.';
+        else if(msg === 'Return Policy') reply = 'We accept returns within 7 days for unworn, ready-to-wear items. Custom-made items are final sale.';
+        msgs.innerHTML += `<div style="background:var(--white); padding:0.75rem; border-radius:8px; border:1px solid var(--ivory-dark); font-size:0.85rem; align-self:flex-start; max-width:85%;">${reply}</div>`;
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 600);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
 
 </body>
 </html>
