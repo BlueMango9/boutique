@@ -2,7 +2,7 @@
    Raaha BOUTIQUE — Core Design System
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
@@ -44,7 +44,7 @@
 /* ─── Reset & Base ──────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; font-size: 17px; font-variant-numeric: lining-nums; -moz-font-feature-settings: "lnum"; -webkit-font-feature-settings: "lnum"; font-feature-settings: "lnum"; }
 
 body {
   font-family: var(--sans);
@@ -65,13 +65,13 @@ input, select, textarea { font-family: var(--sans); }
 .serif   { font-family: var(--serif); }
 .sans    { font-family: var(--sans); }
 
-h1,h2,h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
 h4,h5,h6 { font-family: var(--sans);  font-weight: 500; line-height: 1.35; }
 
-.display-xl { font-family:var(--serif); font-size:clamp(3rem,7vw,6.5rem); font-weight:300; letter-spacing:-.02em; }
-.display-lg { font-family:var(--serif); font-size:clamp(2.2rem,5vw,4.5rem); font-weight:400; letter-spacing:-.01em; }
-.display-md { font-family:var(--serif); font-size:clamp(1.8rem,3.5vw,3rem); font-weight:400; }
-.display-sm { font-family:var(--serif); font-size:clamp(1.4rem,2.5vw,2rem); font-weight:400; }
+.display-xl { font-family:var(--serif); font-size:clamp(3rem,7vw,6.5rem); font-weight:600; letter-spacing:-.02em; }
+.display-lg { font-family:var(--serif); font-size:clamp(2.2rem,5vw,4.5rem); font-weight:600; letter-spacing:-.01em; }
+.display-md { font-family:var(--serif); font-size:clamp(1.8rem,3.5vw,3rem); font-weight:600; }
+.display-sm { font-family:var(--serif); font-size:clamp(1.4rem,2.5vw,2rem); font-weight:500; }
 
 .label-caps {
   font-family: var(--sans);
@@ -83,11 +83,11 @@ h4,h5,h6 { font-family: var(--sans);  font-weight: 500; line-height: 1.35; }
 }
 
 /* ─── Layout Utilities ──────────────────────────────────── */
-.container  { max-width:1320px; margin-inline:auto; padding-inline:clamp(1rem,4vw,3rem); }
+.container  { max-width:1440px; margin-inline:auto; padding-inline:clamp(1rem,4vw,3rem); }
 .section    { padding-block: clamp(4rem,8vw,8rem); }
-.grid-2     { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; }
-.grid-3     { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
-.grid-4     { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+.grid-2, .grid-cols-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; }
+.grid-3, .grid-cols-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.grid-4, .grid-cols-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
 .flex-center{ display:flex; align-items:center; justify-content:center; }
 .flex-between{display:flex; align-items:center; justify-content:space-between; }
 
@@ -232,7 +232,7 @@ h4,h5,h6 { font-family: var(--sans);  font-weight: 500; line-height: 1.35; }
 .product-card__name:hover { color:var(--gold); }
 
 .product-card__prices { display:flex; align-items:center; gap:.6rem; margin-bottom:.6rem; }
-.product-card__price  { font-family:var(--serif); font-size:1.15rem; font-weight:600; color:var(--charcoal); }
+.product-card__price  { font-family:var(--sans); font-size:1.05rem; font-weight:700; color:var(--charcoal); letter-spacing:0; }
 .product-card__original { font-size:.9rem; color:#999; text-decoration:line-through; }
 
 .product-card__stock { font-size:.72rem; font-weight:500; letter-spacing:.08em; display:flex; align-items:center; gap:.35rem; }
@@ -434,9 +434,22 @@ h4,h5,h6 { font-family: var(--sans);  font-weight: 500; line-height: 1.35; }
 .cookie-actions     { display:flex; gap:.75rem; flex-shrink:0; }
 
 /* ─── Responsive Breakpoints ────────────────────────────── */
-@media(max-width:1200px){ .grid-4{grid-template-columns:repeat(3,1fr)} }
-@media(max-width:900px) { .grid-4{grid-template-columns:repeat(2,1fr)} .grid-3{grid-template-columns:repeat(2,1fr)} }
-@media(max-width:600px) { .grid-4,.grid-3,.grid-2{grid-template-columns:1fr} }
+@media(max-width:1200px){ .grid-4, .grid-cols-4 {grid-template-columns:repeat(3,1fr)} }
+@media(max-width:900px) { .grid-4, .grid-cols-4, .grid-3, .grid-cols-3 {grid-template-columns:repeat(2,1fr)} }
+@media(max-width:600px) { 
+  .grid-4, .grid-3, .grid-2, .grid-cols-4, .grid-cols-3, .grid-cols-2 {grid-template-columns:repeat(2,1fr) !important; gap:1rem;}
+  .products-grid { grid-template-columns:repeat(2,1fr) !important; }
+  .catalogue-hero, .about-hero {
+    min-height: 120px !important;
+    padding-top: calc(var(--nav-h) + 1rem) !important;
+    padding-bottom: 1rem !important;
+  }
+  .grid-toggle-btn:nth-child(1), .grid-toggle-btn:nth-child(2) { display: none !important; }
+  .product-card__info { padding: .75rem; }
+  .product-card__category { font-size: .6rem; margin-bottom: .2rem; }
+  .product-card__name { font-size: .95rem; margin-bottom: .3rem; }
+  .product-card__prices { margin-bottom: .3rem; }
+}
 
 /* ─── Horizontal Scroll Row ─────────────────────────────── */
 .h-scroll {
@@ -450,12 +463,25 @@ h4,h5,h6 { font-family: var(--sans);  font-weight: 500; line-height: 1.35; }
 
 /* ─── Price Tag ─────────────────────────────────────────── */
 .price-tag { display:flex; align-items:baseline; gap:.4rem; }
-.price-tag .current { font-family:var(--serif); font-size:1.5rem; font-weight:600; }
-.price-tag .original{ font-size:.95rem; color:#999; text-decoration:line-through; }
+.price-tag .current { font-family:var(--serif); font-size:1.5rem; font-weight:700; letter-spacing:0; }
+.price-tag .original{ font-family:var(--serif); font-size:.95rem; color:#999; text-decoration:line-through; }
 .price-tag .discount{ font-size:.75rem; background:var(--rose-light); color:var(--stock-out); padding:.15rem .5rem; border-radius:4px; font-weight:500; }
+
+/* ─── Global Numbers Enforced ───────────────────────────── */
+.product-card__price, .cart-item__price, .cart-total span:nth-child(2), .nav-icon__badge, .price-tag .current, .price-tag .original {
+  font-family: var(--sans) !important;
+  font-weight: 600 !important;
+}
 
 /* ─── Selection ─────────────────────────────────────────── */
 ::selection { background:var(--gold-light); color:var(--charcoal); }
 
 /* ─── Focus Ring ─────────────────────────────────────────── */
 :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+
+/* ─── Admin Inputs ───────────────────────────────────────── */
+.admin-input {
+  padding: 1.15rem 1.25rem !important;
+  font-size: 1.05rem !important;
+  border-radius: var(--radius-sm);
+}

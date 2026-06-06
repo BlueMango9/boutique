@@ -117,9 +117,10 @@
 
 /* ─── ABOUT / INFO PAGES ─────────────────────────────────── */
 .about-hero {
-  min-height:320px;
-  padding-top:calc(var(--nav-h) + 4rem);
-  padding-bottom:4rem;
+  min-height:240px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  padding-top:calc(var(--nav-h) + 1.5rem) !important;
+  padding-bottom:1.5rem !important;
   background:linear-gradient(135deg,var(--charcoal) 0%,#3A3A3A 100%);
   color:var(--white); text-align:center;
 }

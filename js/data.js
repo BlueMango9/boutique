@@ -1,5 +1,5 @@
 // Raaha Boutique - Product Catalogue Data
-const PRODUCTS = [
+let PRODUCTS = [
   // ===== WOMEN'S SAREES =====
   { id:1, name:"Royal Banarasi Silk Saree", category:"sarees", gender:"women", price:18999, originalPrice:24999, description:"Exquisite handwoven Banarasi silk saree with intricate zari work and traditional motifs. Perfect for weddings.", sizes:["Free Size"], colors:["Red & Gold","Navy & Silver","Maroon & Gold"], stock:"in-stock", badge:"Bestseller", gradient:["#8B1A1A","#DAA520"], fabric:"Pure Banarasi Silk", occasion:"Wedding" },
   { id:2, name:"Kanjeevaram Temple Border Saree", category:"sarees", gender:"women", price:24500, originalPrice:null, description:"Authentic Kanjeevaram silk with temple border design, handcrafted by master weavers of Tamil Nadu.", sizes:["Free Size"], colors:["Deep Green & Gold","Purple & Gold"], stock:"in-stock", badge:"", gradient:["#1B4332","#DAA520"], fabric:"Kanjeevaram Silk", occasion:"Wedding" },
@@ -58,6 +58,7 @@ const PRODUCTS = [
   { id:43, name:"Festive Brocade Kurta Set", category:"kurta-pajama", gender:"men", price:11500, originalPrice:15000, description:"Rich brocade kurta with woven patterns paired with silk churidar.", sizes:["S","M","L","XL","XXL"], colors:["Gold & Maroon","Silver & Navy"], stock:"in-stock", badge:"Festive", gradient:["#DAA520","#800020"], fabric:"Brocade", occasion:"Festive" },
   { id:44, name:"Printed Cotton Kurta Pajama", category:"kurta-pajama", gender:"men", price:4999, originalPrice:null, description:"Comfortable printed cotton kurta with relaxed fit, perfect for everyday wear.", sizes:["S","M","L","XL","XXL"], colors:["Blue Print","Green Print","Grey Print"], stock:"in-stock", badge:"", gradient:["#4169E1","#2E8B57"], fabric:"Cotton", occasion:"Casual" },
   { id:45, name:"Dupion Silk Kurta Set", category:"kurta-pajama", gender:"men", price:12800, originalPrice:null, description:"Premium dupion silk kurta with textured weave and gold-tipped buttons.", sizes:["S","M","L","XL"], colors:["Wine","Teal","Charcoal"], stock:"out-of-stock", badge:"", gradient:["#722F37","#008080"], fabric:"Dupion Silk", occasion:"Festive" },
+  { id:48, name:"Floral Print Kurta Pajama", category:"kurta-pajama", gender:"men", price:7500, originalPrice:9500, description:"Modern kurta pajama with subtle floral prints for daytime festive events.", sizes:["M","L","XL"], colors:["Mint Green","Peach"], stock:"in-stock", badge:"New", gradient:["#98FF98","#FFDAB9"], fabric:"Cotton Blend", occasion:"Festive" },
 
   // ===== MEN'S SUITS & BANDHGALA =====
   { id:46, name:"Nehru Jacket with Kurta", category:"suits", gender:"men", price:14500, originalPrice:null, description:"Classic Nehru jacket in textured fabric paired with a silk kurta.", sizes:["S","M","L","XL","XXL"], colors:["Black & Gold","Navy & Silver","Maroon & Gold"], stock:"in-stock", badge:"Bestseller", gradient:["#1C1C1C","#DAA520"], fabric:"Jacquard & Silk", occasion:"Festive" },
@@ -94,8 +95,32 @@ function getProductsByCategory(category) { return PRODUCTS.filter(p => p.categor
 function getProductById(id) { return PRODUCTS.find(p => p.id === parseInt(id)); }
 function getStockLabel(stock) { return stock === 'in-stock' ? 'In Stock' : stock === 'low-stock' ? 'Only Few Left' : 'Out of Stock'; }
 function getStockClass(stock) { return stock === 'in-stock' ? 'stock-in' : stock === 'low-stock' ? 'stock-low' : 'stock-out'; }
-function formatPrice(price) { return '₹' + price.toLocaleString('en-IN'); }
+function formatPrice(price) { return `<span style="font-family: var(--sans) !important; font-weight: 600 !important; letter-spacing: 0;">₹${price.toLocaleString('en-IN')}</span>`; }
 function searchProducts(query) {
   const q = query.toLowerCase();
   return PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || p.occasion.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+}
+
+// Load custom products from LocalStorage
+const fullCatalogue = localStorage.getItem('raaha_full_catalogue');
+if (fullCatalogue) {
+  try {
+    const parsed = JSON.parse(fullCatalogue);
+    if(Array.isArray(parsed) && parsed.length > 0) {
+      PRODUCTS = parsed;
+    }
+  } catch(e) { console.error("Error loading full catalogue", e); }
+} else {
+  // Legacy support for older saved products
+  const savedProducts = localStorage.getItem('raaha_products');
+  if (savedProducts) {
+    try {
+      const customProds = JSON.parse(savedProducts);
+      if(Array.isArray(customProds)) {
+        PRODUCTS = [...PRODUCTS, ...customProds];
+        // Initialize full catalogue
+        localStorage.setItem('raaha_full_catalogue', JSON.stringify(PRODUCTS));
+      }
+    } catch(e){ console.error("Error loading custom products", e); }
+  }
 }

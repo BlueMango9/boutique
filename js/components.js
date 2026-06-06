@@ -54,17 +54,17 @@ function buildProductCard(p, extraClass='') {
   const badgeHTML = p.badge ? `<span class="product-card__badge badge-${p.badge.toLowerCase().replace(/\s+/g,'-')}">${p.badge}</span>` : '';
   const origHTML  = p.originalPrice ? `<span class="product-card__original">${formatPrice(p.originalPrice)}</span>` : '';
   const wishActive = Wishlist.has(p.id) ? 'active' : '';
+  const catImgMap = { 'sarees':'cat-saree.png', 'anarkalis':'cat-saree.png', 'kurta-sets':'cat-saree.png', 'lehengas':'cat-lehenga.png', 'gowns':'cat-lehenga.png', 'sherwanis':'cat-sherwani.png', 'indo-western':'cat-sherwani.png', 'suits':'cat-suit.png', 'kurta-pajama':'cat-suit.png' };
+  const imgUrl = p.customImg ? (p.customImg.startsWith('http') ? p.customImg : `assets/images/${p.customImg}`) : `assets/images/${catImgMap[p.category] || 'cat-saree.png'}`;
   return `
   <div class="product-card ${extraClass}" data-id="${p.id}" onclick="navigate('/product/${p.id}')">
     <div class="product-card__image-wrap">
-      <div class="product-card__swatch-bg" style="background:linear-gradient(135deg,${p.gradient[0]} 0%,${p.gradient[1]} 100%)">
-        <span>${p.category.replace('-',' ')}</span>
+      <div class="product-card__swatch-bg" style="background-image:url('${imgUrl}'); background-size:cover; background-position:center top;">
       </div>
       ${badgeHTML}
       <button class="wishlist-btn ${wishActive}" data-id="${p.id}" onclick="event.stopPropagation();toggleWishlist(this,${p.id})" aria-label="Wishlist">♡</button>
       <div class="product-card__overlay">
-        <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();quickAddToCart(${p.id})">Add to Cart</button>
-        <button class="btn btn-outline btn-sm" style="border-color:#fff;color:#fff" onclick="event.stopPropagation();navigate('/product/${p.id}')">View</button>
+        <button class="btn btn-gold btn-sm" style="width:140px; text-align:center" onclick="event.stopPropagation();quickAddToCart(${p.id})">Add to Cart</button>
       </div>
     </div>
     <div class="product-card__info">
@@ -112,9 +112,13 @@ function renderCartSidebar() {
   const items = Cart.items;
   const itemsHTML = items.length === 0
     ? `<div class="empty-cart"><div class="empty-cart__icon">🛍</div><p class="empty-cart__text">Your cart is empty</p><button class="btn btn-gold btn-sm" onclick="closeCart();navigate('/women')">Start Shopping</button></div>`
-    : items.map(i => `
+    : items.map(i => {
+      const p = getProductById(i.id);
+      const catImgMap = { 'sarees':'cat-saree.png', 'anarkalis':'cat-saree.png', 'kurta-sets':'cat-saree.png', 'lehengas':'cat-lehenga.png', 'gowns':'cat-lehenga.png', 'sherwanis':'cat-sherwani.png', 'indo-western':'cat-sherwani.png', 'suits':'cat-suit.png', 'kurta-pajama':'cat-suit.png' };
+      const imgUrl = `assets/images/${catImgMap[p?.category] || 'cat-saree.png'}`;
+      return `
       <div class="cart-item" data-key="${i.key}">
-        <div class="cart-item__img"><div class="cart-item__swatch" style="background:linear-gradient(135deg,${getProductById(i.id)?.gradient[0]||'#ccc'} 0%,${getProductById(i.id)?.gradient[1]||'#999'} 100%)"></div></div>
+        <div class="cart-item__img"><div class="cart-item__swatch" style="background-image:url('${imgUrl}'); background-size:cover; background-position:center top;"></div></div>
         <div class="cart-item__info">
           <div class="cart-item__name">${i.name}</div>
           <div class="cart-item__meta">Size: ${i.size} · ${i.color}</div>
@@ -128,7 +132,7 @@ function renderCartSidebar() {
           </div>
           <span class="cart-remove" onclick="cartRemove('${i.key}')">Remove</span>
         </div>
-      </div>`).join('');
+      </div>`}).join('');
 
   const subtotal = Cart.total();
   const shipping = subtotal > 5000 ? 0 : 199;
